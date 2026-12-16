@@ -1,0 +1,983 @@
+:root {
+  --bg-dark: #0b0914;
+  --bg-card: rgba(255, 255, 255, 0.065);
+  --border: rgba(255, 255, 255, 0.12);
+  --purple: #a855f7;
+  --pink: #ec4899;
+  --green: #22c55e;
+  --yellow: #f59e0b;
+  --red: #ef4444;
+  --blue: #3b82f6;
+  --text: #f8f7ff;
+  --muted: #aaa5bb;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
+}
+
+body.dashboard-body {
+  min-height: 100vh;
+  direction: rtl;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 85% 10%, rgba(168, 85, 247, 0.20), transparent 35%),
+    radial-gradient(circle at 10% 90%, rgba(236, 72, 153, 0.16), transparent 35%),
+    var(--bg-dark);
+  overflow-x: hidden;
+  padding: 25px 0;
+}
+
+.page-wrapper {
+  max-width: 1200px;
+  width: 90%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.30);
+}
+
+.topbar {
+  padding: 24px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.welcome-small {
+  color: var(--muted);
+  font-size: 13px;
+  display: block;
+}
+
+.topbar h1 {
+  margin-top: 6px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-profile {
+  text-decoration: none;
+  color: #d8b4fe;
+  padding: 10px 18px;
+  border-radius: 12px;
+  background: rgba(168, 85, 247, 0.15);
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  font-weight: 600;
+  font-size: 14px;
+  transition: 0.25s;
+  display: inline-block;
+}
+
+.btn-profile:hover {
+  background: rgba(168, 85, 247, 0.25);
+  transform: translateY(-2px);
+}
+
+.btn-logout {
+  text-decoration: none;
+  color: white;
+  padding: 10px 24px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  font-weight: 600;
+  font-size: 14px;
+  transition: 0.25s;
+  display: inline-block;
+}
+
+.btn-logout:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(168, 85, 247, 0.35);
+}
+
+.alert-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.alert {
+  padding: 14px 20px;
+  border-radius: 14px;
+  font-size: 14px;
+  border: 1px solid transparent;
+  backdrop-filter: blur(10px);
+}
+
+.alert-success {
+  background: rgba(34, 197, 94, 0.15);
+  color: #86efac;
+  border-color: rgba(34, 197, 94, 0.3);
+}
+
+.alert-danger {
+  background: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.alert-warning {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fcd34d;
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.summary-card {
+  padding: 24px;
+  min-height: 130px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  transition: 0.25s;
+}
+
+.summary-card:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.summary-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.income-card .summary-icon {
+  background: rgba(34, 197, 94, 0.15);
+  color: var(--green);
+}
+
+.expense-card .summary-icon {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--red);
+}
+
+.balance-card .summary-icon {
+  background: rgba(59, 130, 246, 0.15);
+  color: var(--blue);
+}
+
+.summary-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.summary-card strong {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.summary-card small {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 400;
+  margin-right: 4px;
+}
+
+.section-card {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.section-heading {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding-bottom: 12px;
+}
+
+.section-label {
+  color: var(--purple);
+  font-size: 12px;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.section-heading h2 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.custom-form {
+  display: grid;
+  gap: 16px;
+  align-items: flex-end;
+}
+
+.transaction-form {
+  grid-template-columns: repeat(4, 1fr) auto;
+}
+
+.budget-form {
+  grid-template-columns: 1fr 1fr auto;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group label {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.input-group input,
+.input-group select {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.055);
+  color: white;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.input-group input::placeholder {
+  color: #777284;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+  border-color: var(--purple);
+  background: rgba(168, 85, 247, 0.08);
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.15);
+}
+
+.input-group select option {
+  background: #181522;
+  color: white;
+}
+
+.btn-submit {
+  height: 46px;
+  padding: 0 24px;
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  transition: 0.25s;
+  white-space: nowrap;
+}
+
+.btn-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(168, 85, 247, 0.30);
+}
+
+/* استایل بخش فیلتر و جستجو */
+.filter-form {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+}
+
+.filter-input-wrapper,
+.filter-select-wrapper {
+  flex: 1;
+  min-width: 200px;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 8px;
+}
+<div class="filter-container">
+<form method="GET" action="{{ url_for('dashboard') }}" class="filter-form">
+    <div class="filter-row">
+        <div class="filter-field search-field">
+            <input type="text" name="search" placeholder="🔍 جستجو در عنوان، توضیحات یا دسته..." value="{{ search_query or '' }}">
+        </div>
+        <div class="filter-field">
+            <select name="type">
+                <option value="">همه انواع تراکنش</option>
+                <option value="income" {% if selected_type == 'income' %}selected{% endif %}>درآمد</option>
+                <option value="expense" {% if selected_type == 'expense' %}selected{% endif %}>هزینه</option>
+            </select>
+        </div>
+    </div>
+    <div class="filter-actions">
+        <button type="submit" class="btn-filter-apply">اعمال فیلترها</button>
+        <a href="{{ url_for('dashboard') }}" class="btn-filter-clear">پاک کردن</a>
+    </div>
+</form>
+</div>
+<form method="GET" action="{{ url_for('dashboard') }}" class="custom-form filter-form">
+<div class="input-group">
+    <label>جستجو</label>
+    <input type="text" name="search" placeholder="جستجو در عنوان، توضیحات..." value="{{ search_query or '' }}">
+</div>
+<div class="input-group">
+    <label>نوع تراکنش</label>
+    <select name="type">
+        <option value="">همه انواع تراکنش</option>
+        <option value="income" {% if selected_type == 'income' %}selected{% endif %}>درآمد</option>
+        <option value="expense" {% if selected_type == 'expense' %}selected{% endif %}>هزینه</option>
+    </select>
+</div>
+<div class="filter-buttons-group">
+    <button type="submit" class="btn-submit">اعمال فیلتر</button>
+    <a href="{{ url_for('dashboard') }}" class="btn-reset">پاک کردن</a>
+</div>
+</form>
+<form method="GET" action="{{ url_for('dashboard') }}" class="custom-form filter-form">
+            <div class="input-group">
+                <label>جستجو</label>
+                <input type="text" name="search" placeholder="جستجو در عنوان، توضیحات..." value="{{ search_query or '' }}">
+            </div>
+            <div class="input-group">
+                <label>نوع تراکنش</label>
+                <select name="type">
+                    <option value="">همه انواع تراکنش</option>
+                    <option value="income" {% if selected_type == 'income' %}selected{% endif %}>درآمد</option>
+                    <option value="expense" {% if selected_type == 'expense' %}selected{% endif %}>هزینه</option>
+                </select>
+            </div>
+            <div class="filter-buttons-group">
+                <button type="submit" class="btn-submit">اعمال فیلتر</button>
+                <a href="{{ url_for('dashboard') }}" class="btn-reset">پاک کردن</a>
+            </div>
+        </form>
+
+.btn-reset {
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-filter {
+  background: var(--purple);
+  color: white;
+  border: none;
+}
+
+.btn-reset {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--muted);
+}
+
+/* بودجه‌بندی */
+.budgets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.budget-item {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.budget-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.budget-delete {
+  color: #f87171;
+  text-decoration: none;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(239, 68, 68, 0.1);
+  transition: 0.2s;
+}
+
+.budget-delete:hover {
+  background: rgba(239, 68, 68, 0.2);
+}
+
+.budget-amounts {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.progress-bar-bg {
+  width: 100%;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.4s ease;
+}
+
+.progress-safe {
+  background: linear-gradient(90deg, #22c55e, #4ade80);
+}
+
+.progress-warning {
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+}
+
+.progress-danger {
+  background: linear-gradient(90deg, #ef4444, #f87171);
+}
+
+.budget-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* نمودار */
+.chart-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 0;
+}
+
+.chart-box {
+  width: 100%;
+  max-width: 340px;
+}
+
+/* جدول */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  padding: 14px 16px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: right;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+td {
+  padding: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+tbody tr:hover {
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.description-cell {
+  font-weight: 600;
+}
+
+.amount-cell {
+  font-weight: bold;
+}
+
+.category-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: rgba(168, 85, 247, 0.12);
+  color: #d8b4fe;
+  font-size: 12px;
+}
+
+.type-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.income-badge {
+  background: rgba(34, 197, 94, 0.12);
+  color: #4ade80;
+}
+
+.expense-badge {
+  background: rgba(239, 68, 68, 0.12);
+  color: #f87171;
+}
+
+.actions-cell {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.05);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.edit-btn {
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.edit-btn:hover {
+  background: rgba(245, 158, 11, 0.25);
+  transform: translateY(-1px);
+}
+
+.delete-btn {
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.12);
+}
+
+.delete-btn:hover {
+  background: rgba(239, 68, 68, 0.25);
+  transform: translateY(-1px);
+}
+
+.icon-btn:hover {
+  transform: translateY(-2px);
+}
+
+.transactions-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.transaction-count {
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 30px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (max-width: 1100px) {
+  .transaction-form {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .budget-form {
+    grid-template-columns: 1fr 1fr;
+  }
+  .btn-submit {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 800px) {
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+  .topbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .header-actions {
+    flex-direction: column;
+  }
+  .btn-profile, .btn-logout {
+    text-align: center;
+    width: 100%;
+  }
+  .transaction-form,
+  .budget-form {
+    grid-template-columns: 1fr;
+  }
+  .btn-submit {
+    grid-column: auto;
+  }
+}
+.actions-cell { display: flex; gap: 8px; justify-content: center; }
+.icon-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; border-radius: 8px;
+    transition: all 0.2s ease;
+}
+.edit-btn { color: #a855f7; background: rgba(168, 85, 247, 0.12); }
+.edit-btn:hover { background: rgba(168, 85, 247, 0.3); transform: scale(1.1); }
+.delete-btn { color: #f43f5e; background: rgba(244, 63, 94, 0.12); }
+.delete-btn:hover { background: rgba(244, 63, 94, 0.3); transform: scale(1.1); }
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    margin-bottom: 2rem;
+}
+.header-actions { display: flex; gap: 15px; align-items: center; }
+.profile-group { display: flex; gap: 8px; }
+.btn-action {
+    background: #7c3aed;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+.btn-action:hover { background: #6d28d9; }
+.btn-logout {
+    background: #ef4444;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+/* اصلاح نهایی یکدست‌سازی فیلتر، جست‌وجو و آیکون‌ها */
+.filter-form input,
+.filter-form select,
+.filter-form .btn-filter,
+.filter-form .btn-reset {
+  height: 42px !important;
+  border-radius: 10px !important;
+  font-family: 'Vazirmatn', Tahoma, Arial, sans-serif !important;
+}
+
+.filter-form input,
+.filter-form select {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text) !important;
+  padding: 0 14px !important;
+}
+
+.filter-form input::placeholder {
+  color: var(--muted) !important;
+}
+
+.actions-cell {
+  display: flex !important;
+  gap: 8px !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.icon-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 8px !important;
+  border: 1px solid var(--border) !important;
+  text-decoration: none !important;
+  transition: all 0.2s ease !important;
+}
+
+.edit-btn {
+  color: #fbbf24 !important;
+  background: rgba(245, 158, 11, 0.12) !important;
+}
+
+.delete-btn {
+  color: #f87171 !important;
+  background: rgba(239, 68, 68, 0.12) !important;
+}
+.filter-form {
+  grid-template-columns: 2fr 1fr auto !important;
+  align-items: flex-end !important;
+}
+
+.filter-buttons-group {
+  display: flex;
+  gap: 8px;
+  height: 46px;
+  align-items: center;
+}
+
+.filter-buttons-group .btn-submit {
+  height: 46px;
+  margin: 0;
+}
+
+.filter-buttons-group .btn-reset {
+  height: 46px;
+  padding: 0 20px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.filter-buttons-group .btn-reset:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+}
+.custom-form.transaction-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 16px;
+  align-items: end;
+}
+
+.custom-form .input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.custom-form input,
+.custom-form select,
+.custom-form button,
+.custom-form .btn-reset {
+  height: 46px;
+  box-sizing: border-box;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: 14px;
+}
+
+.custom-form button.btn-submit,
+.custom-form .btn-reset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  font-weight: bold;
+}
+.custom-form.filter-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 16px;
+  align-items: end;
+}
+
+.custom-form.filter-form .input-group:last-child {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+.custom-form.filter-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 16px;
+  align-items: end;
+}
+
+.custom-form.filter-form .input-group:last-child {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+/* چیدمان صحیح بخش مدیریت بودجه */
+.budget-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: end;
+}
+
+/* هر فیلد، شامل label و input و دکمه‌های خودش */
+.budget-form .input-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* دکمه‌ها فقط زیر فیلد سقف بودجه */
+.budget-form .quick-amounts {
+  display: flex !important;
+  justify-content: flex-start;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+/* جلوگیری از کشیده‌شدن اشتباه دکمه‌ها */
+.budget-form .quick-amounts button {
+  width: auto !important;
+  flex: 0 0 auto;
+}
+
+/* دکمه ثبت در ردیف جداگانه */
+.budget-form > button[type="submit"] {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-top: 4px;
+}
+/* یکسان‌سازی ارتفاع و استایل فیلدهای فرم بودجه */
+.budget-form input[type="text"],
+.budget-form select {
+    height: 48px;
+    box-sizing: border-box;
+}
+
+.budget-inputs-row {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+@media (max-width: 768px) {
+    .budget-inputs-row {
+        flex-direction: column;
+    }
+}
+/* تم روشن - وقتی کلاس light-mode روی body فعال شود */
+body.light-mode {
+  --bg-dark: #f3e8ff;
+  --bg-card: rgba(255, 255, 255, 0.75);
+  --border: rgba(168, 85, 247, 0.2);
+  --text: #181522;
+  --muted: #6b7280;
+}
+
+/* هماهنگ‌سازی گزینه‌های سلکت در تم روشن */
+body.light-mode .input-group select option {
+  background: #f3e8ff;
+  color: #181522;
+}
+/* ظرف قلک تعاملی */
+.piggy-card {
+  background: rgba(26, 26, 36, 0.7);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  border-radius: 16px;
+  padding: 1.25rem;
+  position: relative;
+  backdrop-filter: blur(10px);
+}
+.piggy-completed {
+  border-color: rgba(245, 158, 11, 0.6) !important;
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.2);
+}
+.coin-slot {
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+.coin-slot.locked {
+  transform: translateY(4px) scaleX(0.85);
+  opacity: 0.2;
+}
+.piggy-liquid {
+  transition: height 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.savings-input-group input {
+  padding: 10px 14px;
+  font-size: 15px;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+.savings-actions button {
+  padding: 8px 16px;
+  font-weight: 600;
+}
+/* دکمه واریز (مثلاً مثبت) */
+.btn-deposit {
+  background-color: #10b981 !important; /* سبز واضح */
+  color: #ffffff !important;
+  opacity: 1 !important;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+/* دکمه برداشت (مثلاً منفی) */
+.btn-withdraw {
+  background-color: #ef4444 !important; /* قرمز واضح */
+  color: #ffffff !important;
+  opacity: 1 !important;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+}

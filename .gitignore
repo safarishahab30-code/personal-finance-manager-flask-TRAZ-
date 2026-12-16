@@ -1,0 +1,24 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Databases
+*.db
+*.sqlite3
+instance/
+
+# Virtual Environment
+venv/
+.env
+
+# Local data and logs — never commit
+users.json
+transactions.json
+data/users.json
+data/transactions.json
+*.log
+
+# Local environment and secrets
+.env.*
+!.env.example
