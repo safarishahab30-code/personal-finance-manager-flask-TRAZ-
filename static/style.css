@@ -1,983 +1,1310 @@
-:root {
-  --bg-dark: #0b0914;
-  --bg-card: rgba(255, 255, 255, 0.065);
-  --border: rgba(255, 255, 255, 0.12);
-  --purple: #a855f7;
-  --pink: #ec4899;
-  --green: #22c55e;
-  --yellow: #f59e0b;
-  --red: #ef4444;
-  --blue: #3b82f6;
-  --text: #f8f7ff;
-  --muted: #aaa5bb;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
-}
-
-body.dashboard-body {
-  min-height: 100vh;
-  direction: rtl;
-  color: var(--text);
-  background:
-    radial-gradient(circle at 85% 10%, rgba(168, 85, 247, 0.20), transparent 35%),
-    radial-gradient(circle at 10% 90%, rgba(236, 72, 153, 0.16), transparent 35%),
-    var(--bg-dark);
-  overflow-x: hidden;
-  padding: 25px 0;
-}
-
-.page-wrapper {
-  max-width: 1200px;
-  width: 90%;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.glass-card {
-  background: var(--bg-card);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid var(--border);
-  border-radius: 22px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.30);
-}
-
-.topbar {
-  padding: 24px 30px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.user-info {
-  display: flex;
-  flex-direction: column;
-}
-
-.welcome-small {
-  color: var(--muted);
-  font-size: 13px;
-  display: block;
-}
-
-.topbar h1 {
-  margin-top: 6px;
-  font-size: 24px;
-  font-weight: 700;
-}
-
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.btn-profile {
-  text-decoration: none;
-  color: #d8b4fe;
-  padding: 10px 18px;
-  border-radius: 12px;
-  background: rgba(168, 85, 247, 0.15);
-  border: 1px solid rgba(168, 85, 247, 0.3);
-  font-weight: 600;
-  font-size: 14px;
-  transition: 0.25s;
-  display: inline-block;
-}
-
-.btn-profile:hover {
-  background: rgba(168, 85, 247, 0.25);
-  transform: translateY(-2px);
-}
-
-.btn-logout {
-  text-decoration: none;
-  color: white;
-  padding: 10px 24px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--pink), var(--purple));
-  font-weight: 600;
-  font-size: 14px;
-  transition: 0.25s;
-  display: inline-block;
-}
-
-.btn-logout:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(168, 85, 247, 0.35);
-}
-
-.alert-container {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.alert {
-  padding: 14px 20px;
-  border-radius: 14px;
-  font-size: 14px;
-  border: 1px solid transparent;
-  backdrop-filter: blur(10px);
-}
-
-.alert-success {
-  background: rgba(34, 197, 94, 0.15);
-  color: #86efac;
-  border-color: rgba(34, 197, 94, 0.3);
-}
-
-.alert-danger {
-  background: rgba(239, 68, 68, 0.15);
-  color: #fca5a5;
-  border-color: rgba(239, 68, 68, 0.3);
-}
-
-.alert-warning {
-  background: rgba(245, 158, 11, 0.15);
-  color: #fcd34d;
-  border-color: rgba(245, 158, 11, 0.3);
-}
-
-.summary-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-.summary-card {
-  padding: 24px;
-  min-height: 130px;
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  transition: 0.25s;
-}
-
-.summary-card:hover {
-  transform: translateY(-4px);
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.summary-icon {
-  width: 54px;
-  height: 54px;
-  border-radius: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 24px;
-  font-weight: bold;
-}
-
-.income-card .summary-icon {
-  background: rgba(34, 197, 94, 0.15);
-  color: var(--green);
-}
-
-.expense-card .summary-icon {
-  background: rgba(239, 68, 68, 0.15);
-  color: var(--red);
-}
-
-.balance-card .summary-icon {
-  background: rgba(59, 130, 246, 0.15);
-  color: var(--blue);
-}
-
-.summary-card span {
-  display: block;
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 4px;
-}
-
-.summary-card strong {
-  font-size: 22px;
-  font-weight: 700;
-}
-
-.summary-card small {
-  font-size: 13px;
-  color: var(--muted);
-  font-weight: 400;
-  margin-right: 4px;
-}
-
-.section-card {
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.section-heading {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  padding-bottom: 12px;
-}
-
-.section-label {
-  color: var(--purple);
-  font-size: 12px;
-  font-weight: 600;
-  display: block;
-  margin-bottom: 2px;
-}
-
-.section-heading h2 {
-  font-size: 18px;
-  font-weight: 700;
-}
-
-.custom-form {
-  display: grid;
-  gap: 16px;
-  align-items: flex-end;
-}
-
-.transaction-form {
-  grid-template-columns: repeat(4, 1fr) auto;
-}
-
-.budget-form {
-  grid-template-columns: 1fr 1fr auto;
-}
-
-.input-group {
-  display: flex;
-  flex-direction: column;
-}
-
-.input-group label {
-  font-size: 13px;
-  color: var(--muted);
-  margin-bottom: 8px;
-}
-
-.input-group input,
-.input-group select {
-  width: 100%;
-  height: 46px;
-  padding: 0 14px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.055);
-  color: white;
-  font-size: 14px;
-  outline: none;
-  transition: 0.2s;
-}
-
-.input-group input::placeholder {
-  color: #777284;
-}
-
-.input-group input:focus,
-.input-group select:focus {
-  border-color: var(--purple);
-  background: rgba(168, 85, 247, 0.08);
-  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.15);
-}
-
-.input-group select option {
-  background: #181522;
-  color: white;
-}
-
-.btn-submit {
-  height: 46px;
-  padding: 0 24px;
-  border: none;
-  border-radius: 12px;
-  color: white;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-  background: linear-gradient(135deg, var(--pink), var(--purple));
-  transition: 0.25s;
-  white-space: nowrap;
-}
-
-.btn-submit:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(168, 85, 247, 0.30);
-}
-
-/* استایل بخش فیلتر و جستجو */
-.filter-form {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  align-items: center;
-  background: rgba(255, 255, 255, 0.03);
-  padding: 16px;
-  border-radius: 16px;
-  border: 1px solid var(--border);
-}
-
-.filter-input-wrapper,
-.filter-select-wrapper {
-  flex: 1;
-  min-width: 200px;
-}
-
-.filter-buttons {
-  display: flex;
-  gap: 8px;
-}
-<div class="filter-container">
-<form method="GET" action="{{ url_for('dashboard') }}" class="filter-form">
-    <div class="filter-row">
-        <div class="filter-field search-field">
-            <input type="text" name="search" placeholder="🔍 جستجو در عنوان، توضیحات یا دسته..." value="{{ search_query or '' }}">
-        </div>
-        <div class="filter-field">
-            <select name="type">
-                <option value="">همه انواع تراکنش</option>
-                <option value="income" {% if selected_type == 'income' %}selected{% endif %}>درآمد</option>
-                <option value="expense" {% if selected_type == 'expense' %}selected{% endif %}>هزینه</option>
-            </select>
-        </div>
-    </div>
-    <div class="filter-actions">
-        <button type="submit" class="btn-filter-apply">اعمال فیلترها</button>
-        <a href="{{ url_for('dashboard') }}" class="btn-filter-clear">پاک کردن</a>
-    </div>
-</form>
-</div>
-<form method="GET" action="{{ url_for('dashboard') }}" class="custom-form filter-form">
-<div class="input-group">
-    <label>جستجو</label>
-    <input type="text" name="search" placeholder="جستجو در عنوان، توضیحات..." value="{{ search_query or '' }}">
-</div>
-<div class="input-group">
-    <label>نوع تراکنش</label>
-    <select name="type">
-        <option value="">همه انواع تراکنش</option>
-        <option value="income" {% if selected_type == 'income' %}selected{% endif %}>درآمد</option>
-        <option value="expense" {% if selected_type == 'expense' %}selected{% endif %}>هزینه</option>
-    </select>
-</div>
-<div class="filter-buttons-group">
-    <button type="submit" class="btn-submit">اعمال فیلتر</button>
-    <a href="{{ url_for('dashboard') }}" class="btn-reset">پاک کردن</a>
-</div>
-</form>
-<form method="GET" action="{{ url_for('dashboard') }}" class="custom-form filter-form">
-            <div class="input-group">
-                <label>جستجو</label>
-                <input type="text" name="search" placeholder="جستجو در عنوان، توضیحات..." value="{{ search_query or '' }}">
-            </div>
-            <div class="input-group">
-                <label>نوع تراکنش</label>
-                <select name="type">
-                    <option value="">همه انواع تراکنش</option>
-                    <option value="income" {% if selected_type == 'income' %}selected{% endif %}>درآمد</option>
-                    <option value="expense" {% if selected_type == 'expense' %}selected{% endif %}>هزینه</option>
-                </select>
-            </div>
-            <div class="filter-buttons-group">
-                <button type="submit" class="btn-submit">اعمال فیلتر</button>
-                <a href="{{ url_for('dashboard') }}" class="btn-reset">پاک کردن</a>
-            </div>
-        </form>
-
-.btn-reset {
-  height: 44px;
-  padding: 0 20px;
-  border-radius: 10px;
-  font-size: 14px;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  text-decoration: none;
-}
-
-.btn-filter {
-  background: var(--purple);
-  color: white;
-  border: none;
-}
-
-.btn-reset {
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--muted);
-}
-
-/* بودجه‌بندی */
-.budgets-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 16px;
-  margin-top: 10px;
-}
-
-.budget-item {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 16px;
-}
-
-.budget-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
-}
-
-.budget-delete {
-  color: #f87171;
-  text-decoration: none;
-  font-size: 12px;
-  padding: 4px 8px;
-  border-radius: 6px;
-  background: rgba(239, 68, 68, 0.1);
-  transition: 0.2s;
-}
-
-.budget-delete:hover {
-  background: rgba(239, 68, 68, 0.2);
-}
-
-.budget-amounts {
-  display: flex;
-  justify-content: space-between;
-  font-size: 13px;
-  color: var(--muted);
-  margin-bottom: 8px;
-}
-
-.progress-bar-bg {
-  width: 100%;
-  height: 10px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 10px;
-  overflow: hidden;
-  margin-bottom: 8px;
-}
-
-.progress-bar-fill {
-  height: 100%;
-  border-radius: 10px;
-  transition: width 0.4s ease;
-}
-
-.progress-safe {
-  background: linear-gradient(90deg, #22c55e, #4ade80);
-}
-
-.progress-warning {
-  background: linear-gradient(90deg, #f59e0b, #fbbf24);
-}
-
-.progress-danger {
-  background: linear-gradient(90deg, #ef4444, #f87171);
-}
-
-.budget-footer {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-  color: var(--muted);
-}
-
-/* نمودار */
-.chart-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 10px 0;
-}
-
-.chart-box {
-  width: 100%;
-  max-width: 340px;
-}
-
-/* جدول */
-.table-wrapper {
-  width: 100%;
-  overflow-x: auto;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-th {
-  padding: 14px 16px;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 500;
-  text-align: right;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-td {
-  padding: 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-  font-size: 14px;
-  vertical-align: middle;
-}
-
-tbody tr:hover {
-  background: rgba(255, 255, 255, 0.035);
-}
-
-.description-cell {
-  font-weight: 600;
-}
-
-.amount-cell {
-  font-weight: bold;
-}
-
-.category-badge {
-  display: inline-block;
-  padding: 5px 10px;
-  border-radius: 8px;
-  background: rgba(168, 85, 247, 0.12);
-  color: #d8b4fe;
-  font-size: 12px;
-}
-
-.type-badge {
-  display: inline-block;
-  padding: 5px 10px;
-  border-radius: 8px;
-  font-size: 12px;
-  font-weight: bold;
-}
-
-.income-badge {
-  background: rgba(34, 197, 94, 0.12);
-  color: #4ade80;
-}
-
-.expense-badge {
-  background: rgba(239, 68, 68, 0.12);
-  color: #f87171;
-}
-
-.actions-cell {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
-
-.icon-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.05);
-  text-decoration: none;
-  transition: all 0.2s ease;
-}
-
-.edit-btn {
-  color: #fbbf24;
-  background: rgba(245, 158, 11, 0.12);
-}
-
-.edit-btn:hover {
-  background: rgba(245, 158, 11, 0.25);
-  transform: translateY(-1px);
-}
-
-.delete-btn {
-  color: #f87171;
-  background: rgba(239, 68, 68, 0.12);
-}
-
-.delete-btn:hover {
-  background: rgba(239, 68, 68, 0.25);
-  transform: translateY(-1px);
-}
-
-.icon-btn:hover {
-  transform: translateY(-2px);
-}
-
-.transactions-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.transaction-count {
-  padding: 6px 12px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.empty-state {
-  text-align: center;
-  padding: 30px;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-@media (max-width: 1100px) {
-  .transaction-form {
-    grid-template-columns: repeat(2, 1fr);
+/* =========================================================
+   تراز | استایل داشبورد مدیریت مالی
+   نسخه ارتقایافته: حفظ کلاس‌ها و سازگاری با HTML فعلی
+   ========================================================= */
+
+   :root {
+    color-scheme: dark;
+  
+    --bg-dark: #0b0914;
+    --bg-card: rgba(255, 255, 255, 0.065);
+    --bg-card-strong: rgba(24, 19, 39, 0.88);
+    --border: rgba(255, 255, 255, 0.12);
+    --border-soft: rgba(255, 255, 255, 0.07);
+  
+    --purple: #a855f7;
+    --purple-light: #c084fc;
+    --pink: #ec4899;
+    --green: #22c55e;
+    --yellow: #f59e0b;
+    --red: #ef4444;
+    --blue: #3b82f6;
+    --cyan: #22d3ee;
+  
+    --text: #f8f7ff;
+    --muted: #aaa5bb;
+  
+    --radius-sm: 12px;
+    --radius-md: 18px;
+    --radius-lg: 24px;
+  
+    --shadow-card:
+      0 18px 48px rgba(0, 0, 0, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  
+    --shadow-purple:
+      0 10px 28px rgba(168, 85, 247, 0.22);
   }
-  .budget-form {
-    grid-template-columns: 1fr 1fr;
+  
+  /* پایه و یکسان‌سازی اندازه‌گیری */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
   }
-  .btn-submit {
-    grid-column: span 2;
+  
+  * {
+    margin: 0;
+    padding: 0;
+    font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
   }
-}
-
-@media (max-width: 800px) {
-  .summary-grid {
-    grid-template-columns: 1fr;
+  
+  html {
+    scroll-behavior: smooth;
   }
+  
+  body.dashboard-body {
+    min-height: 100vh;
+    direction: rtl;
+    color: var(--text);
+    background-color: var(--bg-dark);
+    background-image:
+      radial-gradient(
+        circle at 88% 6%,
+        rgba(168, 85, 247, 0.18),
+        transparent 34%
+      ),
+      radial-gradient(
+        circle at 8% 86%,
+        rgba(236, 72, 153, 0.12),
+        transparent 32%
+      ),
+      linear-gradient(145deg, #0b0914 0%, #100b1b 52%, #0b0914 100%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+    padding: 28px 0;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+  
+  button,
+  a,
+  input,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  a {
+    color: inherit;
+  }
+  
+  ::selection {
+    color: #fff;
+    background: rgba(168, 85, 247, 0.42);
+  }
+  
+  /* اسکرول‌بار */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(168, 85, 247, 0.55) rgba(255, 255, 255, 0.04);
+  }
+  
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.035);
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+      180deg,
+      rgba(168, 85, 247, 0.72),
+      rgba(236, 72, 153, 0.58)
+    );
+    border: 2px solid var(--bg-dark);
+    border-radius: 999px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(
+      180deg,
+      var(--purple-light),
+      var(--pink)
+    );
+  }
+  
+  /* قاب صفحه */
+  .page-wrapper {
+    width: min(1200px, 92%);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  
+  /* کارت شیشه‌ای عمومی */
+  .glass-card {
+    position: relative;
+    isolation: isolate;
+    background:
+      linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.075),
+        rgba(255, 255, 255, 0.035)
+      );
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    transition:
+      border-color 0.25s ease,
+      background-color 0.25s ease,
+      box-shadow 0.25s ease,
+      transform 0.25s ease;
+  }
+  
+  .glass-card:hover {
+    border-color: rgba(192, 132, 252, 0.2);
+  }
+  
+  /* تاپ‌بار و هدر */
   .topbar {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 16px;
+    padding: 22px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
   }
+  
+  .user-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  
+  .welcome-small {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  
+  .topbar h1 {
+    margin-top: 5px;
+    font-size: clamp(20px, 2vw, 25px);
+    font-weight: 800;
+    line-height: 1.5;
+    letter-spacing: -0.4px;
+  }
+  
   .header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  
+  .btn-profile,
+  .btn-logout {
+    min-height: 42px;
+    text-decoration: none;
+    padding: 9px 17px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition:
+      transform 0.22s ease,
+      background 0.22s ease,
+      border-color 0.22s ease,
+      box-shadow 0.22s ease,
+      color 0.22s ease;
+  }
+  
+  .btn-profile {
+    color: #e9d5ff;
+    background: rgba(168, 85, 247, 0.12);
+    border: 1px solid rgba(168, 85, 247, 0.28);
+  }
+  
+  .btn-profile:hover {
+    color: #fff;
+    background: rgba(168, 85, 247, 0.21);
+    border-color: rgba(192, 132, 252, 0.58);
+    box-shadow: 0 8px 22px rgba(168, 85, 247, 0.16);
+    transform: translateY(-2px);
+  }
+  
+  .btn-logout {
+    color: #fff;
+    background: linear-gradient(135deg, #d946ef 0%, #8b5cf6 100%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 7px 20px rgba(168, 85, 247, 0.2);
+  }
+  
+  .btn-logout:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 11px 26px rgba(168, 85, 247, 0.32);
+  }
+  
+  /* اعلان‌ها */
+  .alert-container {
+    display: flex;
     flex-direction: column;
+    gap: 10px;
   }
-  .btn-profile, .btn-logout {
-    text-align: center;
+  
+  .alert {
+    position: relative;
+    padding: 13px 18px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid transparent;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    animation: alert-enter 0.32s ease both;
+  }
+  
+  .alert-success {
+    background: rgba(34, 197, 94, 0.12);
+    color: #86efac;
+    border-color: rgba(34, 197, 94, 0.28);
+  }
+  
+  .alert-danger {
+    background: rgba(239, 68, 68, 0.12);
+    color: #fca5a5;
+    border-color: rgba(239, 68, 68, 0.28);
+  }
+  
+  .alert-warning {
+    background: rgba(245, 158, 11, 0.12);
+    color: #fcd34d;
+    border-color: rgba(245, 158, 11, 0.28);
+  }
+  
+  @keyframes alert-enter {
+    from {
+      opacity: 0;
+      transform: translateY(-7px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* کارت‌های خلاصه وضعیت */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+  
+  .summary-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 132px;
+    padding: 23px;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    transition:
+      transform 0.25s ease,
+      background 0.25s ease,
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+  
+  .summary-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background:
+      radial-gradient(
+        circle at 0% 0%,
+        rgba(192, 132, 252, 0.12),
+        transparent 52%
+      );
+    transition: opacity 0.25s ease;
+  }
+  
+  .summary-card:hover {
+    transform: translateY(-4px);
+    background-color: rgba(255, 255, 255, 0.085);
+    border-color: rgba(255, 255, 255, 0.17);
+    box-shadow:
+      0 20px 42px rgba(0, 0, 0, 0.3),
+      0 0 24px rgba(168, 85, 247, 0.08);
+  }
+  
+  .summary-card:hover::before {
+    opacity: 1;
+  }
+  
+  .summary-icon {
+    position: relative;
+    z-index: 1;
+    width: 56px;
+    height: 56px;
+    flex: 0 0 56px;
+    border-radius: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    font-weight: bold;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  
+  .income-card .summary-icon {
+    background: rgba(34, 197, 94, 0.13);
+    color: #4ade80;
+    box-shadow: inset 0 0 18px rgba(34, 197, 94, 0.06);
+  }
+  
+  .expense-card .summary-icon {
+    background: rgba(239, 68, 68, 0.13);
+    color: #fb7185;
+    box-shadow: inset 0 0 18px rgba(239, 68, 68, 0.06);
+  }
+  
+  .balance-card .summary-icon {
+    background: rgba(59, 130, 246, 0.13);
+    color: #60a5fa;
+    box-shadow: inset 0 0 18px rgba(59, 130, 246, 0.06);
+  }
+  
+  .summary-card span {
+    position: relative;
+    z-index: 1;
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 3px;
+  }
+  
+  .summary-card strong {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    font-size: clamp(19px, 2vw, 23px);
+    font-weight: 800;
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+  }
+  
+  .summary-card small {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 400;
+    margin-right: 4px;
+  }
+  
+  /* سکشن‌ها و فرم‌ها */
+  .section-card {
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .section-heading {
+    border-bottom: 1px solid var(--border-soft);
+    padding-bottom: 13px;
+  }
+  
+  .section-label {
+    display: block;
+    color: var(--purple-light);
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  
+  .section-heading h2 {
+    color: var(--text);
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.6;
+  }
+  
+  .custom-form {
+    display: grid;
+    gap: 16px;
+    align-items: end;
+  }
+  
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+  }
+  
+  .input-group label {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 1px;
+  }
+  
+  .input-group input,
+  .input-group select {
     width: 100%;
+    min-width: 0;
+    height: 47px;
+    padding: 0 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.045);
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+    transition:
+      border-color 0.2s ease,
+      background 0.2s ease,
+      box-shadow 0.2s ease;
   }
-  .transaction-form,
-  .budget-form {
-    grid-template-columns: 1fr;
+  
+  .input-group input::placeholder {
+    color: #858094;
+    opacity: 1;
   }
+  
+  .input-group input:hover,
+  .input-group select:hover {
+    border-color: rgba(192, 132, 252, 0.34);
+  }
+  
+  .input-group input:focus,
+  .input-group select:focus {
+    border-color: var(--purple-light);
+    background: rgba(168, 85, 247, 0.075);
+    box-shadow:
+      0 0 0 3px rgba(168, 85, 247, 0.14),
+      0 5px 18px rgba(168, 85, 247, 0.07);
+  }
+  
+  .input-group select {
+    cursor: pointer;
+  }
+  
+  .input-group select option {
+    background: #181522;
+    color: #fff;
+  }
+  
+  input[type="date"] {
+    color-scheme: dark;
+  }
+  
+  /* فرم ثبت تراکنش جدید */
+  .transaction-form {
+    display: grid;
+    grid-template-columns:
+      minmax(150px, 1.3fr)
+      minmax(120px, 1fr)
+      minmax(150px, 1.15fr)
+      minmax(135px, 1fr)
+      auto;
+    gap: 14px;
+    align-items: end;
+  }
+  
   .btn-submit {
-    grid-column: auto;
+    min-height: 47px;
+    padding: 0 22px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-sm);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    background: linear-gradient(135deg, #ec4899 0%, #a855f7 58%, #7c3aed 100%);
+    box-shadow:
+      0 8px 20px rgba(168, 85, 247, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease,
+      filter 0.2s ease;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
   }
-}
-.actions-cell { display: flex; gap: 8px; justify-content: center; }
-.icon-btn {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 32px; height: 32px; border-radius: 8px;
-    transition: all 0.2s ease;
-}
-.edit-btn { color: #a855f7; background: rgba(168, 85, 247, 0.12); }
-.edit-btn:hover { background: rgba(168, 85, 247, 0.3); transform: scale(1.1); }
-.delete-btn { color: #f43f5e; background: rgba(244, 63, 94, 0.12); }
-.delete-btn:hover { background: rgba(244, 63, 94, 0.3); transform: scale(1.1); }
-
-.topbar {
+  
+  .btn-submit:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow:
+      0 12px 27px rgba(168, 85, 247, 0.32),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+  
+  .btn-submit:active {
+    transform: translateY(0);
+  }
+  
+  .btn-submit:focus-visible,
+  .btn-profile:focus-visible,
+  .btn-logout:focus-visible,
+  .btn-reset:focus-visible,
+  .icon-btn:focus-visible,
+  .budget-delete:focus-visible {
+    outline: 3px solid rgba(192, 132, 252, 0.75);
+    outline-offset: 3px;
+  }
+  
+  /* بخش فیلتر و جستجو */
+  .filter-form {
+    display: grid;
+    grid-template-columns: minmax(180px, 2fr) minmax(150px, 1fr) auto;
+    gap: 14px;
+    align-items: end;
+    padding: 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-soft);
+    background: rgba(255, 255, 255, 0.028);
+  }
+  
+  .filter-buttons-group {
+    min-height: 47px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  
+  .btn-reset {
+    min-height: 43px;
+    padding: 0 17px;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.065);
+    color: var(--muted);
+    transition:
+      color 0.2s ease,
+      background 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.2s ease;
+  }
+  
+  .btn-reset:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.11);
+    border-color: rgba(255, 255, 255, 0.18);
+    transform: translateY(-1px);
+  }
+  
+  /* فرم بودجه‌بندی */
+  .budget-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+    align-items: end;
+  }
+  
+  .budget-form > button[type="submit"] {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-top: 2px;
+  }
+  
+  /* مبلغ‌های آماده */
+  .quick-amounts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 8px;
+  }
+  
+  .quick-amounts button {
+    min-height: 31px;
+    padding: 4px 11px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid var(--border-soft);
+    color: var(--text);
+    font-size: 12px;
+    cursor: pointer;
+    transition:
+      color 0.2s ease,
+      background 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.2s ease;
+  }
+  
+  .quick-amounts button:hover {
+    color: #fff;
+    background: rgba(168, 85, 247, 0.17);
+    border-color: rgba(168, 85, 247, 0.48);
+    transform: translateY(-1px);
+  }
+  
+  /* کارت‌های بودجه ثبت‌شده */
+  .budgets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 15px;
+    margin-top: 8px;
+  }
+  
+  .budget-item {
+    min-width: 0;
+    background:
+      linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.055),
+        rgba(255, 255, 255, 0.025)
+      );
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-md);
+    padding: 17px;
+    transition:
+      border-color 0.22s ease,
+      background 0.22s ease,
+      transform 0.22s ease;
+  }
+  
+  .budget-item:hover {
+    transform: translateY(-2px);
+    border-color: rgba(168, 85, 247, 0.28);
+    background: rgba(255, 255, 255, 0.06);
+  }
+  
+  .budget-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 1.5rem;
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 20px;
-    margin-bottom: 2rem;
-}
-.header-actions { display: flex; gap: 15px; align-items: center; }
-.profile-group { display: flex; gap: 8px; }
-.btn-action {
-    background: #7c3aed;
-    color: white;
-    padding: 8px 16px;
-    border-radius: 10px;
+    gap: 12px;
+    margin-bottom: 13px;
+  }
+  
+  .budget-delete {
+    flex-shrink: 0;
+    color: #fca5a5;
     text-decoration: none;
-    font-size: 0.9rem;
-    transition: 0.3s;
-}
-.btn-action:hover { background: #6d28d9; }
-.btn-logout {
-    background: #ef4444;
-    color: white;
-    padding: 8px 16px;
-    border-radius: 10px;
-    text-decoration: none;
-    font-size: 0.9rem;
-}
-
-/* اصلاح نهایی یکدست‌سازی فیلتر، جست‌وجو و آیکون‌ها */
-.filter-form input,
-.filter-form select,
-.filter-form .btn-filter,
-.filter-form .btn-reset {
-  height: 42px !important;
-  border-radius: 10px !important;
-  font-family: 'Vazirmatn', Tahoma, Arial, sans-serif !important;
-}
-
-.filter-form input,
-.filter-form select {
-  background: rgba(255, 255, 255, 0.05) !important;
-  border: 1px solid var(--border) !important;
-  color: var(--text) !important;
-  padding: 0 14px !important;
-}
-
-.filter-form input::placeholder {
-  color: var(--muted) !important;
-}
-
-.actions-cell {
-  display: flex !important;
-  gap: 8px !important;
-  align-items: center !important;
-  justify-content: center !important;
-}
-
-.icon-btn {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 34px !important;
-  height: 34px !important;
-  border-radius: 8px !important;
-  border: 1px solid var(--border) !important;
-  text-decoration: none !important;
-  transition: all 0.2s ease !important;
-}
-
-.edit-btn {
-  color: #fbbf24 !important;
-  background: rgba(245, 158, 11, 0.12) !important;
-}
-
-.delete-btn {
-  color: #f87171 !important;
-  background: rgba(239, 68, 68, 0.12) !important;
-}
-.filter-form {
-  grid-template-columns: 2fr 1fr auto !important;
-  align-items: flex-end !important;
-}
-
-.filter-buttons-group {
-  display: flex;
-  gap: 8px;
-  height: 46px;
-  align-items: center;
-}
-
-.filter-buttons-group .btn-submit {
-  height: 46px;
-  margin: 0;
-}
-
-.filter-buttons-group .btn-reset {
-  height: 46px;
-  padding: 0 20px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--muted);
-  display: inline-flex;
-  align-items: center;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 600;
-  transition: 0.2s;
-}
-
-.filter-buttons-group .btn-reset:hover {
-  background: rgba(255, 255, 255, 0.15);
-  color: white;
-}
-.custom-form.transaction-form {
-  display: grid;
-  grid-template-columns: 1fr 1fr auto;
-  gap: 16px;
-  align-items: end;
-}
-
-.custom-form .input-group {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.custom-form input,
-.custom-form select,
-.custom-form button,
-.custom-form .btn-reset {
-  height: 46px;
-  box-sizing: border-box;
-  padding: 0 14px;
-  border-radius: 12px;
-  font-family: 'Vazirmatn', sans-serif;
-  font-size: 14px;
-}
-
-.custom-form button.btn-submit,
-.custom-form .btn-reset {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  border: none;
-  text-decoration: none;
-  font-weight: bold;
-}
-.custom-form.filter-form {
-  display: grid;
-  grid-template-columns: 1fr 1fr auto;
-  gap: 16px;
-  align-items: end;
-}
-
-.custom-form.filter-form .input-group:last-child {
-  display: flex;
-  gap: 8px;
-  align-items: flex-end;
-}
-.custom-form.filter-form {
-  display: grid;
-  grid-template-columns: 1fr 1fr auto;
-  gap: 16px;
-  align-items: end;
-}
-
-.custom-form.filter-form .input-group:last-child {
-  display: flex;
-  gap: 8px;
-  align-items: flex-end;
-}
-
-/* چیدمان صحیح بخش مدیریت بودجه */
-.budget-form {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 18px;
-  align-items: end;
-}
-
-/* هر فیلد، شامل label و input و دکمه‌های خودش */
-.budget-form .input-group {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-/* دکمه‌ها فقط زیر فیلد سقف بودجه */
-.budget-form .quick-amounts {
-  display: flex !important;
-  justify-content: flex-start;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin-top: 8px;
-}
-
-/* جلوگیری از کشیده‌شدن اشتباه دکمه‌ها */
-.budget-form .quick-amounts button {
-  width: auto !important;
-  flex: 0 0 auto;
-}
-
-/* دکمه ثبت در ردیف جداگانه */
-.budget-form > button[type="submit"] {
-  grid-column: 1 / -1;
-  justify-self: start;
-  margin-top: 4px;
-}
-/* یکسان‌سازی ارتفاع و استایل فیلدهای فرم بودجه */
-.budget-form input[type="text"],
-.budget-form select {
-    height: 48px;
-    box-sizing: border-box;
-}
-
-.budget-inputs-row {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 9px;
+    border: 1px solid rgba(239, 68, 68, 0.12);
+    border-radius: 7px;
+    background: rgba(239, 68, 68, 0.09);
+    transition:
+      color 0.2s ease,
+      background 0.2s ease,
+      transform 0.2s ease;
+  }
+  
+  .budget-delete:hover {
+    color: #fff;
+    background: rgba(239, 68, 68, 0.22);
+    transform: translateY(-1px);
+  }
+  
+  .budget-amounts {
     display: flex;
-    gap: 20px;
-    align-items: flex-start;
-}
-
-@media (max-width: 768px) {
-    .budget-inputs-row {
-        flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 9px;
+  }
+  
+  .progress-bar-bg {
+    width: 100%;
+    height: 9px;
+    background: rgba(255, 255, 255, 0.09);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 9px;
+  }
+  
+  .progress-bar-fill {
+    height: 100%;
+    border-radius: inherit;
+    transition: width 0.45s ease;
+  }
+  
+  .progress-safe {
+    background: linear-gradient(90deg, #16a34a, #4ade80);
+    box-shadow: 0 0 12px rgba(34, 197, 94, 0.22);
+  }
+  
+  .progress-warning {
+    background: linear-gradient(90deg, #d97706, #fbbf24);
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.2);
+  }
+  
+  .progress-danger {
+    background: linear-gradient(90deg, #dc2626, #fb7185);
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.2);
+  }
+  
+  .budget-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  
+  /* قلک و اهداف مالی */
+  .piggy-card {
+    position: relative;
+    background:
+      linear-gradient(
+        145deg,
+        rgba(34, 28, 49, 0.78),
+        rgba(20, 18, 31, 0.78)
+      );
+    border: 1px solid rgba(139, 92, 246, 0.22);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition:
+      border-color 0.22s ease,
+      box-shadow 0.22s ease,
+      transform 0.22s ease;
+  }
+  
+  .piggy-card:hover {
+    border-color: rgba(168, 85, 247, 0.4);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+  }
+  
+  .piggy-completed {
+    border-color: rgba(245, 158, 11, 0.62) !important;
+    box-shadow:
+      0 0 22px rgba(245, 158, 11, 0.14),
+      inset 0 0 20px rgba(245, 158, 11, 0.035);
+  }
+  
+  .savings-input-group input {
+    min-height: 42px;
+    padding: 9px 13px;
+    font-size: 14px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.065);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    color: #fff;
+    outline: none;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      background 0.2s ease;
+  }
+  
+  .savings-input-group input:focus {
+    border-color: var(--purple-light);
+    background: rgba(168, 85, 247, 0.075);
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.13);
+  }
+  
+  .btn-deposit,
+  .btn-withdraw {
+    min-height: 34px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    padding: 6px 12px;
+    border-radius: 8px;
+    color: #fff !important;
+    cursor: pointer;
+    font-weight: 700;
+    transition:
+      transform 0.18s ease,
+      filter 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+  
+  .btn-deposit {
+    background: linear-gradient(135deg, #059669, #10b981) !important;
+  }
+  
+  .btn-withdraw {
+    background: linear-gradient(135deg, #dc2626, #ef4444) !important;
+  }
+  
+  .btn-deposit:hover,
+  .btn-withdraw:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+  }
+  
+  .btn-deposit:hover {
+    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.2);
+  }
+  
+  .btn-withdraw:hover {
+    box-shadow: 0 6px 16px rgba(239, 68, 68, 0.2);
+  }
+  
+  /* نمودار */
+  .chart-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+    padding: 12px 0;
+  }
+  
+  .chart-box {
+    width: 100%;
+    max-width: 380px;
+    min-width: 0;
+  }
+  
+  /* جدول تراکنش‌ها */
+  .table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-md);
+    background: rgba(6, 5, 12, 0.12);
+    scrollbar-gutter: stable;
+  }
+  
+  table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  
+  th {
+    padding: 14px 16px;
+    color: #b9b3c9;
+    background: rgba(255, 255, 255, 0.025);
+    font-size: 12px;
+    font-weight: 700;
+    text-align: right;
+    white-space: nowrap;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  td {
+    padding: 14px 16px;
+    color: #e8e5f0;
+    font-size: 13px;
+    vertical-align: middle;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+  }
+  
+  tbody tr {
+    transition: background 0.18s ease;
+  }
+  
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  
+  tbody tr:hover {
+    background: rgba(168, 85, 247, 0.045);
+  }
+  
+  .description-cell {
+    font-weight: 700;
+  }
+  
+  .amount-cell {
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  
+  .category-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 10px;
+    border: 1px solid rgba(168, 85, 247, 0.14);
+    border-radius: 9px;
+    background: rgba(168, 85, 247, 0.11);
+    color: #dfc2ff;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  
+  .type-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  
+  .income-badge {
+    background: rgba(34, 197, 94, 0.11);
+    color: #86efac;
+    border: 1px solid rgba(34, 197, 94, 0.12);
+  }
+  
+  .expense-badge {
+    background: rgba(239, 68, 68, 0.11);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.12);
+  }
+  
+  .actions-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+  
+  .icon-btn {
+    width: 35px;
+    height: 35px;
+    flex: 0 0 35px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-soft);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.045);
+    text-decoration: none;
+    transition:
+      color 0.18s ease,
+      background 0.18s ease,
+      border-color 0.18s ease,
+      transform 0.18s ease;
+  }
+  
+  .edit-btn {
+    color: #fbbf24;
+    background: rgba(245, 158, 11, 0.1);
+    border-color: rgba(245, 158, 11, 0.12);
+  }
+  
+  .edit-btn:hover {
+    color: #fff;
+    background: rgba(245, 158, 11, 0.22);
+    border-color: rgba(245, 158, 11, 0.3);
+    transform: translateY(-1px);
+  }
+  
+  .delete-btn {
+    color: #fb7185;
+    background: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.12);
+  }
+  
+  .delete-btn:hover {
+    color: #fff;
+    background: rgba(239, 68, 68, 0.22);
+    border-color: rgba(239, 68, 68, 0.3);
+    transform: translateY(-1px);
+  }
+  
+  .transactions-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  
+  .transaction-count {
+    flex: 0 0 auto;
+    padding: 6px 11px;
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--muted);
+    font-size: 12px;
+  }
+  
+  .empty-state {
+    padding: 30px 18px;
+    color: var(--muted);
+    font-size: 14px;
+    text-align: center;
+  }
+  
+  /* تم روشن: رنگ‌های متن و اجزا خوانا باقی می‌مانند */
+  body.light-mode {
+    color-scheme: light;
+  
+    --bg-dark: #f3e8ff;
+    --bg-card: rgba(255, 255, 255, 0.78);
+    --bg-card-strong: rgba(255, 255, 255, 0.94);
+    --border: rgba(126, 70, 175, 0.18);
+    --border-soft: rgba(126, 70, 175, 0.12);
+    --text: #181522;
+    --muted: #6b6478;
+  
+    color: var(--text);
+    background-color: var(--bg-dark);
+    background-image:
+      radial-gradient(
+        circle at 88% 6%,
+        rgba(168, 85, 247, 0.12),
+        transparent 36%
+      ),
+      radial-gradient(
+        circle at 8% 86%,
+        rgba(236, 72, 153, 0.08),
+        transparent 32%
+      ),
+      linear-gradient(145deg, #f8f1ff, #f3e8ff);
+  }
+  
+  body.light-mode .glass-card {
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow:
+      0 16px 42px rgba(63, 35, 85, 0.09),
+      inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  }
+  
+  body.light-mode .summary-card:hover {
+    background-color: rgba(255, 255, 255, 0.9);
+  }
+  
+  body.light-mode .section-heading h2,
+  body.light-mode .topbar h1 {
+    color: #211a2d;
+  }
+  
+  body.light-mode .input-group input,
+  body.light-mode .input-group select,
+  body.light-mode .savings-input-group input {
+    color: #211a2d;
+    background: rgba(255, 255, 255, 0.7);
+  }
+  
+  body.light-mode .input-group input::placeholder {
+    color: #857b91;
+  }
+  
+  body.light-mode .input-group select option {
+    background: #fff;
+    color: #211a2d;
+  }
+  
+  body.light-mode input[type="date"] {
+    color-scheme: light;
+  }
+  
+  body.light-mode .budget-item,
+  body.light-mode .piggy-card {
+    background: rgba(255, 255, 255, 0.62);
+  }
+  
+  body.light-mode td {
+    color: #2d2637;
+  }
+  
+  body.light-mode th {
+    color: #665c73;
+    background: rgba(126, 70, 175, 0.045);
+  }
+  
+  body.light-mode .table-wrapper {
+    background: rgba(255, 255, 255, 0.38);
+  }
+  
+  body.light-mode tbody tr:hover {
+    background: rgba(168, 85, 247, 0.055);
+  }
+  
+  body.light-mode .btn-reset,
+  body.light-mode .quick-amounts button,
+  body.light-mode .transaction-count {
+    color: #5c5369;
+    background: rgba(126, 70, 175, 0.06);
+  }
+  
+  /* ریسپانسیو تبلت و لپ‌تاپ کوچک */
+  @media (max-width: 1100px) {
+    .transaction-form {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-}
-/* تم روشن - وقتی کلاس light-mode روی body فعال شود */
-body.light-mode {
-  --bg-dark: #f3e8ff;
-  --bg-card: rgba(255, 255, 255, 0.75);
-  --border: rgba(168, 85, 247, 0.2);
-  --text: #181522;
-  --muted: #6b7280;
-}
-
-/* هماهنگ‌سازی گزینه‌های سلکت در تم روشن */
-body.light-mode .input-group select option {
-  background: #f3e8ff;
-  color: #181522;
-}
-/* ظرف قلک تعاملی */
-.piggy-card {
-  background: rgba(26, 26, 36, 0.7);
-  border: 1px solid rgba(139, 92, 246, 0.2);
-  border-radius: 16px;
-  padding: 1.25rem;
-  position: relative;
-  backdrop-filter: blur(10px);
-}
-.piggy-completed {
-  border-color: rgba(245, 158, 11, 0.6) !important;
-  box-shadow: 0 0 20px rgba(245, 158, 11, 0.2);
-}
-.coin-slot {
-  transition: transform 0.4s ease, opacity 0.4s ease;
-}
-.coin-slot.locked {
-  transform: translateY(4px) scaleX(0.85);
-  opacity: 0.2;
-}
-.piggy-liquid {
-  transition: height 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-}
-.savings-input-group input {
-  padding: 10px 14px;
-  font-size: 15px;
-  border-radius: 8px;
-  background-color: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #fff;
-}
-
-.savings-actions button {
-  padding: 8px 16px;
-  font-weight: 600;
-}
-/* دکمه واریز (مثلاً مثبت) */
-.btn-deposit {
-  background-color: #10b981 !important; /* سبز واضح */
-  color: #ffffff !important;
-  opacity: 1 !important;
-  border: none;
-  padding: 6px 12px;
-  border-radius: 6px;
-}
-
-/* دکمه برداشت (مثلاً منفی) */
-.btn-withdraw {
-  background-color: #ef4444 !important; /* قرمز واضح */
-  color: #ffffff !important;
-  opacity: 1 !important;
-  border: none;
-  padding: 6px 12px;
-  border-radius: 6px;
-}
+  
+    .transaction-form .btn-submit {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+  
+    .filter-form {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  
+    .filter-buttons-group {
+      grid-column: 1 / -1;
+    }
+  
+    .summary-grid {
+      gap: 14px;
+    }
+  
+    .summary-card {
+      padding: 20px;
+    }
+  }
+  
+  /* ریسپانسیو موبایل */
+  @media (max-width: 800px) {
+    body.dashboard-body {
+      padding: 16px 0;
+    }
+  
+    .page-wrapper {
+      width: min(100% - 24px, 620px);
+      gap: 15px;
+    }
+  
+    .topbar {
+      padding: 19px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 15px;
+    }
+  
+    .topbar h1 {
+      font-size: 21px;
+    }
+  
+    .header-actions {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  
+    .btn-profile,
+    .btn-logout {
+      width: 100%;
+      text-align: center;
+    }
+  
+    .summary-grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+  
+    .summary-card {
+      min-height: 105px;
+      padding: 18px;
+    }
+  
+    .section-card {
+      padding: 19px;
+      gap: 17px;
+    }
+  
+    .transaction-form,
+    .filter-form,
+    .budget-form {
+      grid-template-columns: 1fr;
+    }
+  
+    .transaction-form .btn-submit,
+    .budget-form > button[type="submit"],
+    .filter-buttons-group {
+      grid-column: auto;
+    }
+  
+    .transaction-form .btn-submit,
+    .budget-form > button[type="submit"] {
+      width: 100%;
+      justify-self: stretch;
+    }
+  
+    .filter-form {
+      padding: 12px;
+    }
+  
+    .filter-buttons-group {
+      height: auto;
+    }
+  
+    .btn-reset {
+      flex: 1 1 auto;
+    }
+  
+    .transactions-heading {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+  
+  /* موبایل باریک */
+  @media (max-width: 480px) {
+    .page-wrapper {
+      width: calc(100% - 20px);
+    }
+  
+    .topbar,
+    .section-card {
+      padding: 16px;
+    }
+  
+    .summary-card {
+      gap: 13px;
+    }
+  
+    .summary-icon {
+      width: 48px;
+      height: 48px;
+      flex-basis: 48px;
+      border-radius: 14px;
+      font-size: 20px;
+    }
+  
+    .summary-card strong {
+      font-size: 19px;
+    }
+  
+    .header-actions {
+      gap: 8px;
+    }
+  
+    .btn-profile,
+    .btn-logout {
+      padding-inline: 10px;
+      font-size: 12px;
+    }
+  
+    .budget-amounts,
+    .budget-footer {
+      font-size: 11px;
+    }
+  
+    .table-wrapper {
+      border-radius: 12px;
+    }
+  }
+  
+  /* دسترس‌پذیری: احترام به تنظیم کاهش حرکت کاربر */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  

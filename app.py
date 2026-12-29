@@ -118,16 +118,10 @@ def init_db():
 
 # ---------------------------------------------------------------
 #  مسیرهای عمومی
-# ---------------------------------------------------------------
-@app.route('/')
-def home():
-    return render_template('intro.html')
 
 @app.route('/')
 def index():
-    if 'user_id' in session:
-        return redirect(url_for('dashboard'))
-    return render_template('intro.html')
+    return render_template('index.html')
 
 @app.route('/register', methods=['GET', 'POST'])
 def register():

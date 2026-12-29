@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تراز | سامانه هوشمند مدیریت مالی شخصی</title>
+    <!-- فونت وزیرمتن و آیکون‌های FontAwesome -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #070614;
+            --bg-card: rgba(18, 14, 38, 0.65);
+            --border-glow: rgba(168, 85, 247, 0.35);
+            --accent-purple: #8b5cf6;
+            --accent-violet: #a855f7;
+            --accent-pink: #ec4899;
+            --accent-cyan: #06b6d4;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ذرات تعاملی پس‌زمینه */
+        #motion-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* هاله‌های نوری و امواج کیهانی */
+        .neon-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.35;
+            z-index: 0;
+            pointer-events: none;
+            animation: pulseGlow 10s infinite alternate ease-in-out;
+        }
+        .neon-orb-1 {
+            width: 550px;
+            height: 550px;
+            background: radial-gradient(circle, var(--accent-violet) 0%, transparent 70%);
+            top: -150px;
+            left: -100px;
+        }
+        .neon-orb-2 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--accent-pink) 0%, transparent 70%);
+            bottom: -200px;
+            right: -100px;
+            animation-duration: 12s;
+        }
+        .neon-orb-3 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--accent-cyan) 0%, transparent 70%);
+            top: 40%;
+            left: 30%;
+            opacity: 0.2;
+            animation-duration: 8s;
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: scale(0.9) translate(0, 0); opacity: 0.25; }
+            100% { transform: scale(1.15) translate(30px, 40px); opacity: 0.45; }
+        }
+
+        /* لایه محتوا */
+        .page-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* نوبار بالایی */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem 7%;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+        .brand-icon {
+            font-size: 1.8rem;
+            color: var(--accent-violet);
+            filter: drop-shadow(0 0 12px rgba(168, 85, 247, 0.7));
+        }
+        .brand-name {
+            font-size: 1.9rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffffff 40%, var(--accent-violet));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-center {
+            display: flex;
+            align-items: center;
+            gap: 2.2rem;
+            list-style: none;
+        }
+        .nav-center a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        .nav-center a:hover {
+            color: #fff;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+        }
+
+        .btn-ghost {
+            color: #ffffff;
+            text-decoration: none;
+            padding: 0.65rem 1.6rem;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.04);
+            font-size: 0.95rem;
+            font-weight: 600;
+            backdrop-filter: blur(8px);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-ghost:hover {
+            border-color: var(--accent-purple);
+            background: rgba(168, 85, 247, 0.15);
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.3);
+        }
+
+        .btn-glow {
+            text-decoration: none;
+            padding: 0.7rem 1.8rem;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #ffffff;
+            background: linear-gradient(135deg, #9333ea, #7c3aed);
+            box-shadow: 0 4px 25px rgba(147, 51, 234, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-glow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(147, 51, 234, 0.8), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+        }
+
+        /* هیرو سکشن */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4rem 7% 3rem;
+            gap: 4rem;
+            max-width: 1440px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .hero-text {
+            flex: 1.1;
+            text-align: right;
+        }
+        .hero-title {
+            font-size: 3.4rem;
+            font-weight: 900;
+            line-height: 1.35;
+            margin-bottom: 1.6rem;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+        }
+        .hero-title span {
+            background: linear-gradient(135deg, #c084fc 20%, #f472b6 80%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 35px rgba(192, 132, 252, 0.45);
+        }
+        .hero-desc {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            line-height: 2;
+            margin-bottom: 2.6rem;
+            max-width: 580px;
+        }
+        .hero-cta-group {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        /* کامپوننت سه‌بعدی هیرو (داشبورد پیش‌نمایش) */
+        .hero-visual {
+            flex: 1.2;
+            perspective: 1200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* آیکون‌های معلق نئونی سه‌بعدی */
+        .floating-element {
+            position: absolute;
+            z-index: 4;
+            background: linear-gradient(135deg, rgba(147, 51, 234, 0.4), rgba(59, 130, 246, 0.2));
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(16px);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), inset 0 0 15px rgba(168, 85, 247, 0.4);
+            animation: floatUpDown 6s ease-in-out infinite alternate;
+        }
+        .float-chart {
+            width: 68px;
+            height: 68px;
+            top: -25px;
+            right: 40px;
+            font-size: 1.8rem;
+            color: #c084fc;
+        }
+        .float-wallet {
+            width: 76px;
+            height: 76px;
+            top: 55%;
+            left: -40px;
+            font-size: 2rem;
+            color: #ec4899;
+            animation-delay: -2s;
+        }
+        .float-coins {
+            width: 60px;
+            height: 60px;
+            bottom: -20px;
+            left: 20px;
+            font-size: 1.6rem;
+            color: #38bdf8;
+            animation-delay: -4s;
+        }
+
+        @keyframes floatUpDown {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-16px) rotate(4deg); }
+        }
+
+        /* پنل اصلی داشبورد */
+        .mockup-panel {
+            background: rgba(15, 12, 33, 0.85);
+            border: 1px solid rgba(168, 85, 247, 0.35);
+            border-radius: 28px;
+            width: 100%;
+            max-width: 540px;
+            padding: 1.8rem;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8),
+                        0 0 45px rgba(139, 92, 246, 0.25),
+                        inset 0 1px 1px rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(25px);
+            transform-style: preserve-3d;
+            transition: transform 0.15s ease-out;
+            cursor: pointer;
+        }
+
+        /* ردیف موجودی بالا */
+        .mockup-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.4rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .mockup-balance-title {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+        .mockup-balance-val {
+            font-size: 1.7rem;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: -0.5px;
+        }
+
+        /* کارت‌های درآمد و هزینه */
+        .mockup-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.4rem;
+        }
+        .stat-box {
+            padding: 1rem;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .stat-income {
+            background: rgba(6, 182, 212, 0.12);
+            border: 1px solid rgba(6, 182, 212, 0.35);
+        }
+        .stat-expense {
+            background: rgba(236, 72, 153, 0.12);
+            border: 1px solid rgba(236, 72, 153, 0.35);
+        }
+        .stat-label {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+        .stat-amount {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #fff;
+            margin-top: 4px;
+        }
+
+        /* شبیه‌ساز نمودار خطی متحرک SVG */
+        .mockup-chart {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 18px;
+            padding: 1.2rem;
+            margin-bottom: 1.4rem;
+        }
+        .chart-svg {
+            width: 100%;
+            height: 110px;
+            overflow: visible;
+        }
+        .chart-line {
+            stroke-dasharray: 600;
+            stroke-dashoffset: 600;
+            animation: drawLine 3s ease forwards 0.5s;
+        }
+        @keyframes drawLine {
+            to { stroke-dashoffset: 0; }
+        }
+
+        /* تراکنش‌های اخیر */
+        .mockup-tx-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .tx-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 1rem;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        .tx-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+        .tx-val {
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        /* کارت‌های سه‌گانه پایین صفحه */
+        .feature-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.8rem;
+            padding: 0 7% 4rem;
+            max-width: 1440px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .f-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glow);
+            border-radius: 24px;
+            padding: 2.2rem 1.8rem;
+            backdrop-filter: blur(15px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .f-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% -20%, rgba(168, 85, 247, 0.35), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .f-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-violet);
+            box-shadow: 0 15px 40px rgba(168, 85, 247, 0.25);
+        }
+        .f-card:hover::before {
+            opacity: 1;
+        }
+
+        .f-icon-box {
+            width: 65px;
+            height: 65px;
+            border-radius: 18px;
+            background: rgba(168, 85, 247, 0.15);
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: #d8b4fe;
+            margin-bottom: 1.2rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        .f-card h3 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 0.6rem;
+        }
+        .f-card p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* فوتر */
+        footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 1.8rem 7%;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            backdrop-filter: blur(10px);
+        }
+
+        /* ریسپانسیو */
+        @media (max-width: 1024px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 2.5rem;
+            }
+            .hero-text {
+                text-align: center;
+            }
+            .hero-desc {
+                margin: 0 auto 2rem;
+            }
+            .hero-cta-group {
+                justify-content: center;
+            }
+            .feature-cards {
+                grid-template-columns: 1fr;
+            }
+            .nav-center {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- بوم پارتیکل‌های متحرک -->
+    <canvas id="motion-canvas"></canvas>
+
+    <!-- هاله‌های نئونی انیمیشنی پس‌زمینه -->
+    <div class="neon-orb neon-orb-1"></div>
+    <div class="neon-orb neon-orb-2"></div>
+    <div class="neon-orb neon-orb-3"></div>
+
+    <div class="page-content">
+        <!-- نوبار بالا (دکمه‌های اضافی ورود و ثبت‌نام حذف شدند) -->
+        <header>
+            <ul class="nav-center">
+                <li><a href="#security">امنیت</a></li>
+                <li><a href="#how">چطور کار می‌کند؟</a></li>
+                <li><a href="#features">امکانات</a></li>
+            </ul>
+
+            <a href="/" class="brand-logo">
+                <span class="brand-name">تراز</span>
+                <i class="fa-solid fa-chart-simple brand-icon"></i>
+            </a>
+        </header>
+
+        <!-- بخش اصلی (هیرو) -->
+        <main class="hero">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    مدیریت مالی،<br>
+                    <span>ساده‌تر از همیشه</span>
+                </h1>
+                <p class="hero-desc">
+                    درآمد و هزینه‌هایتان را با چند لمس ثبت کنید، برای هر ماه سقف بودجه بسازید و با گزارش‌های تحلیلی هوشمند، شفاف‌تر از همیشه تصمیم بگیرید.
+                </p>
+                <div class="hero-cta-group">
+                    {% if session.get('user_id') %}
+                        <!-- کاربر لاگین است: مستقیماً به داشبورد هدایت می‌شود -->
+                        <a href="{{ url_for('dashboard') }}" class="btn-glow" style="padding: 0.9rem 2.4rem; font-size: 1.1rem;">
+                            ورود به داشبورد مالی
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </a>
+                    {% else %}
+                        <!-- کاربر لاگین نیست: دکمه لاگین برای ورود و دکمه ثبت‌نام برای حساب جدید -->
+                        <a href="{{ url_for('login') }}" class="btn-glow" style="padding: 0.9rem 2.4rem; font-size: 1.1rem;">
+                            ورود به سامانه
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </a>
+                        <a href="{{ url_for('register') }}" class="btn-ghost" style="padding: 0.9rem 2rem; font-size: 1.05rem;">
+                            <i class="fa-solid fa-user-plus" style="margin-left: 8px;"></i>
+                            ثبت‌نام کاربر جدید
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- بخش ویژوال سه‌بعدی و شناور داشبورد -->
+            <div class="hero-visual" id="visualContainer">
+                <!-- آیکون‌های معلق شیشه‌ای -->
+                <div class="floating-element float-chart">
+                    <i class="fa-solid fa-arrow-trend-up"></i>
+                </div>
+                <div class="floating-element float-wallet">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+                <div class="floating-element float-coins">
+                    <i class="fa-solid fa-coins"></i>
+                </div>
+
+                <!-- پنل اصلی داشبورد نئونی -->
+                <div class="mockup-panel" id="tiltCard">
+                    <div class="mockup-header">
+                        <div>
+                            <div class="mockup-balance-title">موجودی در دسترس</div>
+                            <div class="mockup-balance-val">۲۴,۸۵۰,۰۰۰ <span style="font-size: 0.9rem; font-weight: 500; color: #a855f7;">تومان</span></div>
+                        </div>
+                        <i class="fa-solid fa-wallet" style="font-size: 1.8rem; color: #c084fc;"></i>
+                    </div>
+
+                    <div class="mockup-stats">
+                        <div class="stat-box stat-income">
+                            <div>
+                                <div class="stat-label">درآمد این ماه</div>
+                                <div class="stat-amount">+۳۵,۰۰۰,۰۰۰ ت</div>
+                            </div>
+                            <i class="fa-solid fa-circle-arrow-up" style="color: #06b6d4; font-size: 1.4rem;"></i>
+                        </div>
+                        <div class="stat-box stat-expense">
+                            <div>
+                                <div class="stat-label">هزینه این ماه</div>
+                                <div class="stat-amount">-۱۰,۱۵۰,۰۰۰ ت</div>
+                            </div>
+                            <i class="fa-solid fa-circle-arrow-down" style="color: #ec4899; font-size: 1.4rem;"></i>
+                        </div>
+                    </div>
+
+                    <!-- چارت SVG با گرادینت نئونی -->
+                    <div class="mockup-chart">
+                        <svg class="chart-svg" viewBox="0 0 400 110">
+                            <defs>
+                                <linearGradient id="neonGradient" x1="0" y1="0" x2="1" y2="0">
+                                    <stop offset="0%" stop-color="#a855f7" />
+                                    <stop offset="50%" stop-color="#ec4899" />
+                                    <stop offset="100%" stop-color="#06b6d4" />
+                                </linearGradient>
+                                <linearGradient id="glowShadow" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="rgba(168, 85, 247, 0.35)" />
+                                    <stop offset="100%" stop-color="transparent" />
+                                </linearGradient>
+                            </defs>
+                            <path d="M 10 90 Q 70 85, 120 60 T 230 45 T 320 20 T 390 10 L 390 100 L 10 100 Z" fill="url(#glowShadow)" />
+                            <path class="chart-line" d="M 10 90 Q 70 85, 120 60 T 230 45 T 320 20 T 390 10" fill="none" stroke="url(#neonGradient)" stroke-width="4" stroke-linecap="round" />
+                            <circle cx="120" cy="60" r="5" fill="#fff" stroke="#a855f7" stroke-width="3" />
+                            <circle cx="230" cy="45" r="5" fill="#fff" stroke="#ec4899" stroke-width="3" />
+                            <circle cx="320" cy="20" r="5" fill="#fff" stroke="#06b6d4" stroke-width="3" />
+                        </svg>
+                    </div>
+
+                    <!-- تراکنش‌های نمونه برای ویژوال -->
+                    <div class="mockup-tx-list">
+                        <div class="tx-item">
+                            <div class="tx-left">
+                                <i class="fa-solid fa-bag-shopping" style="color: #ec4899;"></i>
+                                <span>خرید فروشگاهی</span>
+                            </div>
+                            <span class="tx-val" style="color: #f43f5e;">- ۲۵۰,۰۰۰</span>
+                        </div>
+                        <div class="tx-item">
+                            <div class="tx-left">
+                                <i class="fa-solid fa-building-columns" style="color: #06b6d4;"></i>
+                                <span>واریز درآمد / حقوق</span>
+                            </div>
+                            <span class="tx-val" style="color: #10b981;">+ ۵,۰۰۰,۰۰۰</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- ۳ کارت پایینی -->
+        <section class="feature-cards" id="features">
+            <div class="f-card">
+                <div class="f-icon-box">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+                <h3>کنترل بودجه</h3>
+                <p>سقف هزینه ماهانه مشخص کنید تا با هشدارهای به‌موقع، قبل از تمام شدن بودجه باخبر شوید.</p>
+            </div>
+
+            <div class="f-card">
+                <div class="f-icon-box">
+                    <i class="fa-solid fa-chart-column"></i>
+                </div>
+                <h3>گزارش‌های هوشمند</h3>
+                <p>نمودارهای دسته‌بندی و مقایسه‌ای درآمد و مخارج در یک نگاه وضعیت جیب شما را شفاف می‌کنند.</p>
+            </div>
+
+            <div class="f-card" id="security">
+                <div class="f-icon-box">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3>امنیت اطلاعات</h3>
+                <p>رمزنگاری داده‌ها و حفظ محرمانگی تراکنش‌های مالی شخصی با پروتکل‌های به‌روز امنیتی.</p>
+            </div>
+        </section>
+
+        <footer>
+            سامانه مدیریت مالی شخصی تراز • طراحی‌شده با معماری Flask و انیمیشن‌های زنده
+        </footer>
+    </div>
+
+    <!-- اسکریپت تعاملی -->
+    <script>
+        const canvas = document.getElementById('motion-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2.2 + 0.6;
+                this.speedX = (Math.random() - 0.5) * 0.45;
+                this.speedY = (Math.random() - 0.5) * 0.45;
+                this.opacity = Math.random() * 0.5 + 0.2;
+                this.color = Math.random() > 0.5 ? '168, 85, 247' : '236, 72, 153';
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+                    this.reset();
+                }
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${this.color}, ${this.opacity})`;
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 65; i++) {
+            particles.push(new Particle());
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        const visualBox = document.getElementById('visualContainer');
+        const card = document.getElementById('tiltCard');
+
+        visualBox.addEventListener('mousemove', (e) => {
+            const rect = visualBox.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+
+            const rotateX = -(y / rect.height) * 18;
+            const rotateY = (x / rect.width) * 18;
+
+            card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+        });
+
+        visualBox.addEventListener('mouseleave', () => {
+            card.style.transform = `rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+            card.style.transition = 'transform 0.6s ease';
+        });
+
+        visualBox.addEventListener('mouseenter', () => {
+            card.style.transition = 'transform 0.1s ease-out';
+        });
+    </script>
+</body>
+</html>
